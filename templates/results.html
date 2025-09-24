@@ -1,0 +1,69 @@
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <title>Results — High Rating Predictor</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  </head>
+  <body class="bg-light">
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary mb-4">
+      <div class="container">
+        <a class="navbar-brand" href="/">High Rating Predictor</a>
+      </div>
+    </nav>
+
+    <main class="container">
+      <div class="row">
+        <div class="col-md-8">
+          <div class="card shadow-sm p-3 mb-3">
+            <h5>Top predicted products (sample)</h5>
+            {% if top5 %}
+              <ul class="list-group">
+                {% for p in top5 %}
+                  <li class="list-group-item d-flex justify-content-between align-items-start">
+                    <div class="ms-2 me-auto">
+                      <div class="fw-bold">{{ p.name or 'Unnamed product' }}</div>
+                      <small class="text-muted">{{ p.brandName or '' }} — {{ p.nodeName or '' }}</small>
+                    </div>
+                    <span class="badge bg-success rounded-pill">{{ (p.prob_high_rating * 100) | round(1) }}%</span>
+                  </li>
+                {% endfor %}
+              </ul>
+            {% else %}
+              <p>No predictions available.</p>
+            {% endif %}
+          </div>
+
+          <div class="card shadow-sm p-3">
+            <h5>Full results (first 200 rows)</h5>
+            <div class="table-responsive">
+              {% for table in tables %}
+                {{ table | safe }}
+              {% endfor %}
+            </div>
+            <a href="/" class="btn btn-link mt-2">Upload another file</a>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="card p-3 mb-3 shadow-sm">
+            <h6>About this demo</h6>
+            <p class="small text-muted">This demo trains on upload (fast) and predicts which products are likely to have rating ≥ 4.0. Use the sample CSV if you're unsure how to format your file.</p>
+          </div>
+          <div class="card p-3 shadow-sm">
+            <h6>Tips</h6>
+            <ul class="small">
+              <li>Ensure columns: <code>salePrice</code>, <code>rating</code>, <code>reviewCount</code>, <code>name</code></li>
+              <li>Prices and ratings can be strings like <code>$12.99</code> — the app extracts numbers.</li>
+              <li>Model uses sale price and review count as features — extend in modeling.py for better performance.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </main>
+
+  </body>
+</html>
